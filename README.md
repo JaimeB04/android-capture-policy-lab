@@ -2,7 +2,7 @@
 
 [Download the signed classroom APK](https://raw.githubusercontent.com/JaimeB04/android-capture-policy-lab/main/download/capture-policy-lab.apk) · Android 7.0 or later.
 
-Version 1.1 adds labeled trials and a shared fictional route diagram. The package name and signing certificate match the published 1.0 APK, and the version code increases from 1 to 2, so an in-place update is expected. Installation and capture behavior have not been tested on a device.
+Version 1.2 groups the fictional origin, destination, and service below the specimen. The LAB ONLY header and trial switch stay visible while scrolling. Opening the protected window carries the current detail scroll position into the paired trial.
 
 Open the downloaded APK on a lab phone and follow the Android installer. If local installation is restricted on a managed device, use an approved classroom device. Launch **Capture Policy Lab**. Both windows draw the same fictional route and hand-drawn grid with a permanent **LAB ONLY** watermark. The grid carries no payload. The app works offline and requests no permissions.
 
@@ -35,4 +35,4 @@ Install Python 3, JDK 17, Android SDK Platform 35 and Build Tools 35.0.0. Set JA
 
 The script compiles the Java sources, packages and aligns the APK, signs it with a local classroom key under ~/.android, and verifies its signature before writing download/capture-policy-lab.apk. The local build key is machine-specific. For a rebuild signed with another key, uninstall the earlier demo before installation.
 
-The published build passed Android APK signature verification (v2 and v3) and package inspection (launcher activity, minimum API 24, target API 34). No Android device was attached during packaging. The table above contains predictions, with observations left for the experiment.
+The published build passed Android APK signature verification (v2 and v3) and package inspection (launcher activity, minimum API 24, target API 34). On an Android 10 (API 29) x86_64 emulator, v1.2 installed over the signed v1.1 APK. The baseline screen displayed the specimen and trip fields. Android screencap returned an image in baseline and no image in the protected trial. Android screenrecord showed visible baseline content, a black protected area, and visible baseline content again. Physical Galaxy hardware and its Quick Settings recorder were not tested. Use the table above for your own device observations.

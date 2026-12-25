@@ -15,6 +15,14 @@ public class LabActivity extends Activity {
     boolean protectedWindow() { return false; }
     int dp(int value) { return Math.round(getResources().getDisplayMetrics().density * value); }
 
+    private ScrollView detail;
+    private static final String OFFSET = "detail_scroll";
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putInt(OFFSET, detail.getScrollY());
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         boolean secure = protectedWindow();
@@ -22,20 +30,18 @@ public class LabActivity extends Activity {
         getWindow().setStatusBarColor(NAVY);
         getWindow().setNavigationBarColor(NAVY);
 
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.setBackgroundColor(PAPER);
         LinearLayout page = column(0);
-        scroll.addView(page);
-        LinearLayout header = column(20);
+        page.setBackgroundColor(PAPER);
+        LinearLayout header = column(10);
         header.setBackgroundColor(NAVY);
         page.addView(header);
-        label(header, "CAPTURE POLICY LAB", 13, MINT, true);
-        label(header, secure ? "Protected window" : "Baseline window", 32, -1, true);
-        label(header, secure ? "Trial B   /   FLAG_SECURE enabled" : "Trial A   /   Default capture policy", 16, -1, false);
+        label(header, "LAB ONLY    /    CAPTURE POLICY LAB", 13, MINT, true);
+        label(header, secure ? "B   Protected window" : "A   Baseline window", 23, -1, true);
 
-        LinearLayout body = column(18);
-        page.addView(body);
+        detail = new ScrollView(this);
+        page.addView(detail, new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout body = column(14);
+        detail.addView(body);
         LinearLayout card = column(16);
         GradientDrawable panel = new GradientDrawable();
         panel.setColor(-1);
@@ -43,13 +49,20 @@ public class LabActivity extends Activity {
         panel.setStroke(dp(1), 0xffcbd8d8);
         card.setBackground(panel);
         body.addView(card);
-        label(card, "SYNTHETIC TRANSIT SAMPLE", 13, MUTED, true);
-        label(card, "Alder Studio  →  Paper Junction", 22, NAVY, true);
-        card.addView(new Specimen(), new LinearLayout.LayoutParams(-1, dp(202)));
-        label(card, "Classroom illustration · No travel value", 15, MUTED, false);
+        label(card, "Specimen detail", 24, NAVY, true);
+        card.addView(new Specimen(), new LinearLayout.LayoutParams(-1, dp(165)));
+        label(card, "Studio loop", 25, NAVY, true);
+        label(card, "Fictional classroom shuttle · Outbound", 16, MUTED, false);
 
-        label(body, "Compare captures", 20, NAVY, true);
-        label(body, "Take a system screenshot here. For video, start the recorder in baseline and switch windows.", 16, MUTED, false);
+        label(body, "Trip details", 20, NAVY, true);
+        tripField(body, "Origin", "Alder Studio");
+        tripField(body, "Destination", "Paper Junction");
+        tripField(body, "Service", "Seminar shuttle");
+
+        LinearLayout controls = column(8);
+        controls.setBackgroundColor(-1);
+        page.addView(controls);
+        label(controls, secure ? "Trial B · FLAG_SECURE enabled" : "Trial A · Default capture policy", 14, MUTED, true);
         Button action = new Button(this);
         action.setText(secure ? "Return to baseline" : "Open protected window");
         action.setAllCaps(false);
@@ -59,10 +72,32 @@ public class LabActivity extends Activity {
         action.setBackgroundTintList(ColorStateList.valueOf(NAVY));
         action.setOnClickListener(v -> {
             if (secure) finish();
-            else startActivity(new Intent(this, ProtectedActivity.class));
+            else startActivity(new Intent(this, ProtectedActivity.class).putExtra(OFFSET, detail.getScrollY()));
         });
-        body.addView(action);
-        setContentView(scroll);
+        controls.addView(action);
+        setContentView(page);
+        int offset = state == null ? getIntent().getIntExtra(OFFSET, 0) : state.getInt(OFFSET);
+        detail.post(() -> detail.scrollTo(0, offset));
+    }
+
+    void tripField(LinearLayout parent, String name, String value) {
+        View rule = new View(this);
+        rule.setBackgroundColor(0xffcbd8d8);
+        parent.addView(rule, new LinearLayout.LayoutParams(-1, dp(1)));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        parent.addView(row);
+        TextView key = new TextView(this);
+        key.setText(name);
+        key.setTextSize(15);
+        key.setTextColor(MUTED);
+        row.addView(key, new LinearLayout.LayoutParams(0, -2, 2));
+        TextView field = new TextView(this);
+        field.setText(value);
+        field.setTextSize(17);
+        field.setTextColor(NAVY);
+        field.setPadding(dp(8), dp(10), 0, dp(10));
+        row.addView(field, new LinearLayout.LayoutParams(0, -2, 3));
     }
 
     LinearLayout column(int pad) {
