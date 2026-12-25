@@ -2,6 +2,8 @@
 
 [Download the signed classroom APK](https://raw.githubusercontent.com/JaimeB04/android-capture-policy-lab/main/download/capture-policy-lab.apk) · Android 7.0 or later.
 
+Version 1.1 adds labeled trials and a shared fictional route diagram. The package name and signing certificate match the published 1.0 APK, and the version code increases from 1 to 2, so an in-place update is expected. Installation and capture behavior have not been tested on a device.
+
 Open the downloaded APK on a lab phone and follow the Android installer. If local installation is restricted on a managed device, use an approved classroom device. Launch **Capture Policy Lab**. Both windows draw the same fictional route and hand-drawn grid with a permanent **LAB ONLY** watermark. The grid carries no payload. The app works offline and requests no permissions.
 
 ## Run a paired capture experiment
